@@ -1,3 +1,13 @@
+### December 04 2026
+
+General
+- Packaging is now defined only in `pyproject.toml` and built with hatchling; `setup.py`, `setup.cfg` and `MANIFEST.in` have been removed
+- The package version now comes from git tags (via hatch-vcs) instead of being set by hand in `AegeanTools/__init__.py`
+- `AegeanTools.__date__` has been removed; where Aegean records its version (`PROGVER` in output tables, `ORIGIN` in FITS headers, the header of text catalogues) it now writes just the version, with no date
+
+fix_beam
+- `fix_beam.py` is now part of the package and installed as the `fix_beam` command (previously `fix_beam.py`)
+
 ### July 28 2025
 
 General
