@@ -1,4 +1,4 @@
-FROM python:3.9
+FROM python:3.12
 
 
 LABEL maintainer="Paul Hancock <paul.hancock@curtin.edu.au>"
@@ -9,5 +9,4 @@ RUN apt update && \
     apt-get clean
 
 ARG gitargs=''
-# using pip install . will break the shebang lines of some scripts so stick with python setup.py install
 RUN pip install --no-cache-dir git+https://github.com/PaulHancock/Aegean.git${gitargs}

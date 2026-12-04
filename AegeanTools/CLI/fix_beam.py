@@ -31,7 +31,12 @@ def search_beam(hdulist):
         return False
 
 
-if __name__ == "__main__":
+def main(argv=None):
+    """
+    Command line entry point for fix_beam
+    :param argv: list of arguments, or None to use sys.argv
+    :return:
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "-i",
@@ -51,7 +56,7 @@ if __name__ == "__main__":
         help="The output fits file",
         metavar="out.fits",
     )
-    results = parser.parse_args()
+    results = parser.parse_args(argv)
 
     if not results.infile:
         parser.print_help()
@@ -70,3 +75,7 @@ if __name__ == "__main__":
         print("Wrote {0}".format(results.outfile))
     else:
         print("Header has not been updated")
+
+
+if __name__ == "__main__":
+    main()

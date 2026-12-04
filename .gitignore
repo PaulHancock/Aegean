@@ -17,3 +17,4 @@ wiki/
 doc/_build/
 .vscode
 env/*
+AegeanTools/_version.py

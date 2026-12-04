@@ -10,8 +10,18 @@ classes and methods that would be useful more generally.
 
 """
 __author__ = "Paul Hancock"
-__version__ = "2.3.5"
-__date__ = "2024-07-28"
+
+try:
+    # Written by hatch-vcs from the git tags at build/install time.
+    from AegeanTools._version import __version__
+except ImportError:  # a source tree that has never been built or installed
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        __version__ = version("AegeanTools")
+    except PackageNotFoundError:
+        __version__ = "unknown"
+
 __citation__ = r"""
 % If your work makes use of AegeanTools please cite the following papers as
 % appropriate:

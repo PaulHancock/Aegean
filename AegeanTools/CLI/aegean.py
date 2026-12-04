@@ -12,7 +12,7 @@ import lmfit
 import numpy as np
 import scipy
 
-from AegeanTools import __citation__, __date__, __version__
+from AegeanTools import __citation__, __version__
 from AegeanTools.catalogs import check_table_formats, save_catalog, show_formats
 from AegeanTools.logging import logger, logging
 from AegeanTools.source_finder import get_aux_files
@@ -372,7 +372,7 @@ def main():
     # configure logging
     logging_level = logging.DEBUG if options.debug else logging.INFO
     logger.setLevel(logging_level)
-    logger.info("This is Aegean {0}-({1})".format(__version__, __date__))
+    logger.info("This is Aegean {0}".format(__version__))
 
     logger.debug("Run as:\n{0}".format(invocation_string))
 
@@ -614,7 +614,7 @@ def main():
     if len(sources) > 0 and options.tables:
         meta = {
             "PROGRAM": "Aegean",
-            "PROGVER": "{0}-({1})".format(__version__, __date__),
+            "PROGVER": __version__,
             "FITSFILE": filename,
             "RUN-AS": invocation_string,
         }

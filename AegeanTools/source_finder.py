@@ -15,7 +15,7 @@ from scipy.special import erf
 from tqdm import tqdm
 
 from . import cluster, flags
-from .__init__ import __date__, __version__
+from . import __version__
 from .angle_tools import bear, dec2dms, dec2hms, gcd
 from .BANE import filter_image, get_step_size
 from .catalogs import load_table, table_to_source_list
@@ -1103,7 +1103,7 @@ class SourceFinder(object):
         # WCS projection and other header fields.
         header = self.header
         # Set the ORIGIN to indicate Aegean made this file
-        header["ORIGIN"] = "Aegean {0}-({1})".format(__version__, __date__)
+        header["ORIGIN"] = "Aegean {0}".format(__version__)
         for c in [
             "CRPIX3",
             "CRPIX4",
@@ -1148,7 +1148,7 @@ class SourceFinder(object):
           Name for the output file.
         """
         header = self.header
-        header["ORIGIN"] = "Aegean {0}-({1})".format(__version__, __date__)
+        header["ORIGIN"] = "Aegean {0}".format(__version__)
         # delete some axes that we aren't going to need
         for c in [
             "CRPIX3",
@@ -2000,7 +2000,7 @@ class SourceFinder(object):
         # Write the output to the output file
         if outfile:
             print(
-                header.format("{0}-({1})".format(__version__, __date__), filename),
+                header.format(__version__, filename),
                 file=outfile,
             )
             print(ComponentSource.header, file=outfile)
@@ -2212,7 +2212,7 @@ class SourceFinder(object):
         # Write the output to the output file
         if outfile:
             print(
-                header.format("{0}-({1})".format(__version__, __date__), filename),
+                header.format(__version__, filename),
                 file=outfile,
             )
             print(ComponentSource.header, file=outfile)

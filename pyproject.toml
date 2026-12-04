@@ -1,12 +1,17 @@
 [build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
+# hatchling>=1.32 defaults to emitting Metadata-Version 2.5, which the
+# `packaging` library's validator (used by `twine check`, and so by the PyPI
+# publish action) does not yet recognise. Pin below 1.32 until packaging adds
+# 2.5 support.
+requires = ["hatchling<1.32", "hatch-vcs"]
+build-backend = "hatchling.build"
 
 [project]
 name = "AegeanTools"
 license = {file = "LICENSE"}
 authors = [{name="Paul Hancock", email="Mr.Paul.Hancock@gmail.com"}]
-dynamic = ["version", "readme"]
+readme = "README.md"
+dynamic = ["version"]
 requires-python=">=3.10"
 dependencies = [
     "scipy>=1.11",
@@ -38,6 +43,7 @@ SR6 = "AegeanTools.CLI.SR6:main"
 AeRes = "AegeanTools.CLI.AeRes:main"
 MIMAS = "AegeanTools.CLI.MIMAS:main"
 AeReg = "AegeanTools.CLI.AeReg:main"
+fix_beam = "AegeanTools.CLI.fix_beam:main"
 
 [project.urls]
 Repository = "https://github.com/PaulHancock/Aegean"
@@ -50,14 +56,11 @@ fast = ['numba>=0.60.0']
 faster = ["AegeanTools[fast]","mpi4py>=4.1"]
 dev = ['pytest']
 
-[tool.setuptools]
-include-package-data = true
-
-[tool.setuptools.packages.find]
-include = ["AegeanTools*"]
-
-[tool.setuptools.package-data]
-AegeanTools = ["MOC.fits"]
-
-[tool.setuptools.dynamic]
-readme = {file = "README.md", content-type = "text/markdown"}
+[tool.hatch]
+# The version comes from the most recent git tag (e.g. v2.3.5), written to
+# AegeanTools/_version.py at build time.
+version.source = "vcs"
+build.hooks.vcs.version-file = "AegeanTools/_version.py"
+build.targets.wheel.packages = ["AegeanTools"]
+# *.fits is in .gitignore, which hatchling honours, so ship the MOC explicitly.
+build.artifacts = ["AegeanTools/data/MOC.fits"]
